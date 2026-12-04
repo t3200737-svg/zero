@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c35">
+  <title>خدمات جامعة بابل</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الرئيسية">
+      <div class="brand-mark">ج</div>
+      <div><strong>خدمات جامعة بابل</strong><small>بوابتك لإنجاز المعاملات الجامعية</small></div>
+    </a>
+    <nav>
+      <a href="#services">الخدمات</a>
+      <a href="#how">طريقة الاستخدام</a>
+      <button class="btn btn-outline" id="studentLoginOpen">دخول الطالب</button>
+      <span class="student-status" id="studentStatus">غير مسجل الدخول</span>
+      <button class="btn btn-outline" id="studentLogout" hidden>خروج الطالب</button>
+      <button class="btn btn-outline" id="adminOpen">دخول الأدمن</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">بوابة الخدمات الإلكترونية</span>
+        <h1>أنجز معاملتك،<br><em>بدون انتظار طويل.</em></h1>
+        <p>اختر المعاملة التي تحتاجها، اطّلع على متطلباتها، ثم احجز دورك إلكترونياً وتابع عدد الأشخاص المتبقين أمامك.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">استعرض الخدمات <span>←</span></a>
+          <a class="text-link" href="#how">كيف تعمل البوابة؟</a>
+        </div>
+        <div class="hero-note"><span class="pulse"></span> نموذج تجريبي لتسهيل تنظيم مراجعات الجامعة</div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card main-visual">
+          <div class="visual-top"><span>دورك الإلكتروني</span><span class="live">● تجريبي</span></div>
+          <div class="ticket-number">A-024</div>
+          <div class="ticket-label">رقم الحجز</div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-bottom"><div><strong>3</strong><small>أشخاص أمامك</small></div><div class="clock-icon">◷</div></div>
+        </div>
+        <div class="floating-chip chip-one"><span>✓</span> حجز إلكتروني</div>
+        <div class="floating-chip chip-two"><span>↗</span> متابعة الدور</div>
+        <div class="circle-decoration"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>06</strong><span>خدمات تجريبية</span></div>
+      <div><strong>24/7</strong><span>تقديم الطلبات إلكترونياً</span></div>
+      <div><strong>01</strong><span>رقم دور لكل حجز</span></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <div><span class="eyebrow">الخدمات الجامعية</span><h2>شنو معاملتك اليوم؟</h2><p>اختر الخدمة حتى تشوف المتطلبات وتحجز دورك.</p></div>
+        <div class="search-wrap"><span>⌕</span><input id="serviceSearch" type="search" placeholder="ابحث عن معاملة..."></div>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-intro"><span class="eyebrow">خطوات بسيطة</span><h2>من الطلب إلى المراجعة<br>بثلاث خطوات</h2><p>الفكرة هي تقليل الوقوف والانتظار، وتنظيم استقبال المراجعين حسب أسبقية الحجز.</p></div>
+      <div class="steps">
+        <article><b>01</b><div class="step-icon">▤</div><h3>اختر المعاملة</h3><p>اقرأ المتطلبات والوثائق اللازمة قبل تقديم الطلب.</p></article>
+        <article><b>02</b><div class="step-icon">＋</div><h3>احجز دورك</h3><p>بعد التحقق من حساب الطالب، اختر الجهة واحصل على رقم دور تجريبي.</p></article>
+        <article><b>03</b><div class="step-icon">◷</div><h3>تابع الانتظار</h3><p>اعرف عدد الأشخاص الذين أمامك دون الحاجة للبقاء في الطابور.</p></article>
+      </div>
+    </section>
+
+    <section class="queue-lookup">
+      <div><span class="eyebrow">متابعة الحجز</span><h2>عندك رقم حجز؟</h2><p>أدخل رمز المتابعة الفريد الذي يبدأ بـ BBL- حتى تعرف حالة حجزك.</p></div>
+      <form id="lookupForm" class="lookup-form"><input id="lookupNumber" placeholder="مثال: BBL-000001" required><button class="btn btn-primary">متابعة الدور</button></form>
+      <div id="lookupResult" class="lookup-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><div class="brand"><div class="brand-mark">ج</div><strong>خدمات جامعة بابل</strong></div><span>نسخة تجريبية — التحقق من الأرقام الامتحانية غير مرتبط بالسجلات الرسمية</span></footer>
+
+  <div class="modal-backdrop" id="serviceModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" data-close="serviceModal" aria-label="إغلاق">×</button>
+      <span class="eyebrow">تفاصيل المعاملة</span><h2 id="modalTitle"></h2><p id="modalDescription"></p>
+      <h3>المتطلبات الأولية</h3><ul id="requirementsList" class="requirements"></ul>
+      <div class="notice">قد تختلف المتطلبات حسب الكلية والقسم والتعليمات الرسمية. يرجى التأكد من الجهة المختصة قبل المراجعة.</div>
+      <button class="btn btn-primary full" id="bookFromModal">احجز دور لهذه المعاملة</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="close" data-close="bookingModal" aria-label="إغلاق">×</button>
+      <span class="eyebrow">حجز دور إلكتروني</span><h2 id="bookingTitle">بيانات الحجز</h2>
+      <p id="bookingServiceName" class="muted"></p>
+      <form id="bookingForm" class="booking-form">
+        <div class="verified-student" id="bookingStudentInfo">يجب تسجيل دخول الطالب أولاً.</div>
+        <label>الكلية / الجهة المستقبلة
+          <select name="unit" id="bookingUnit" required>
+            <option value="">اختر الجهة التي تريد مراجعتها</option>
+            <option>شعبة التسجيل</option>
+            <option>شعبة الوثائق والشهادات</option>
+            <option>شعبة شؤون الطلبة</option>
+            <option>كلية تكنولوجيا المعلومات</option>
+            <option>كلية الهندسة</option>
+            <option>كلية العلوم</option>
+            <option>كلية التربية</option>
+            <option>كلية الإدارة والاقتصاد</option>
+          </select>
+        </label>
+        <label>القسم / المرحلة<input name="department" id="bookingDepartment" readonly></label>
+        <button class="btn btn-primary full">تأكيد الحجز التجريبي</button>
+      </form>
+      <div id="bookingConfirmation" class="confirmation" hidden></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="studentLoginModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="studentLoginTitle">
+      <button class="close" data-close="studentLoginModal" aria-label="إغلاق">×</button>
+      <span class="eyebrow">بوابة الطالب</span><h2 id="studentLoginTitle">تسجيل دخول الطالب</h2>
+      <p>أدخل الرقم الامتحاني ورمز التحقق التجريبي. لا تستخدم رقمك الحقيقي في هذه النسخة.</p>
+      <form id="studentLoginForm" class="booking-form">
+        <label>الرقم الامتحاني<input name="examNumber" inputmode="numeric" autocomplete="off" maxlength="20" required placeholder="مثال: 20260001"></label>
+        <label>رمز التحقق التجريبي<input name="demoCode" inputmode="numeric" autocomplete="off" maxlength="6" required placeholder="••••••"></label>
+        <button class="btn btn-primary full">التحقق وتسجيل الدخول</button>
+      </form>
+      <div class="demo-login-help"><b>بيانات اختبار وهمية فقط</b><br>الرقم: 20260001 — الرمز: 246810<br>الرقم: 20260002 — الرمز: 246810</div>
+      <p id="studentLoginError" class="error" role="alert"></p>
+      <div class="notice">هذا تحقق محلي تجريبي وليس اتصالاً بوزارة التربية أو التعليم العالي أو قاعدة بيانات جامعة بابل.</div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="modal admin-login" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="close" data-close="adminModal" aria-label="إغلاق">×</button>
+      <span class="eyebrow">لوحة الإدارة</span><h2 id="adminTitle">دخول الأدمن</h2>
+      <p>للعرض التجريبي فقط، بيانات الدخول موضحة أدناه.</p>
+      <form id="adminForm" class="booking-form">
+        <label>اسم المستخدم<input name="username" value="admin" required></label>
+        <label>كلمة المرور<input name="password" type="password" placeholder="••••••" required></label>
+        <button class="btn btn-primary full">دخول لوحة الإدارة</button>
+      </form>
+      <small class="demo-credentials">اسم المستخدم: admin — كلمة المرور: babil123</small>
+      <p id="adminError" class="error"></p>
+    </section>
+  </div>
+
+  <section class="admin-panel" id="adminPanel" hidden>
+    <div class="admin-header"><div><span class="eyebrow">إدارة الحجوزات</span><h2>لوحة الأدمن</h2><p>قائمة الحجوزات والطابور — بيانات تجريبية محفوظة في هذا المتصفح فقط — ليست نظاماً رسمياً.</p></div><div class="admin-actions"><button class="btn btn-outline" id="exportCsv">تصدير CSV</button><button class="btn btn-primary" id="nextQueue">استدعاء التالي</button><button class="btn btn-dark" id="adminLogout">خروج</button></div></div>
+    <div class="admin-metrics"><div><span>إجمالي الحجوزات</span><strong id="totalBookings">0</strong></div><div><span>بانتظار المراجعة</span><strong id="waitingBookings">0</strong></div><div><span>تم استدعاؤهم</span><strong id="calledBookings">0</strong></div><div><span>مكتملة</span><strong id="doneBookings">0</strong></div></div>
+    <div class="admin-toolbar">
+    <div class="admin-filter">
+      <label for="adminUnitFilter">عرض طابور الجهة:</label>
+      <select id="adminUnitFilter">
+        <option value="all">جميع الجهات</option>
+        <option>شعبة التسجيل</option>
+        <option>شعبة الوثائق والشهادات</option>
+        <option>شعبة شؤون الطلبة</option>
+        <option>كلية تكنولوجيا المعلومات</option>
+        <option>كلية الهندسة</option>
+        <option>كلية العلوم</option>
+        <option>كلية التربية</option>
+        <option>كلية الإدارة والاقتصاد</option>
+      </select>
+    </div>
+    <label class="admin-search">بحث سريع<input id="adminSearch" type="search" placeholder="اسم الطالب أو رمز المتابعة أو المعاملة"></label>
+    <label class="admin-status-filter">الحالة<select id="adminStatusFilter"><option value="all">كل الحالات</option><option value="waiting">بانتظار المراجعة</option><option value="called">تم الاستدعاء</option><option value="done">مكتمل</option><option value="cancelled">ملغي</option></select></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>رمز المتابعة</th><th>رقم الدور</th><th>الجهة / الطابور</th><th>اسم الطالب</th><th>المعاملة</th><th>القسم / المرحلة</th><th>الرقم الامتحاني</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="adminTable"></tbody></table></div>
+    <p class="admin-footnote">كل جهة تمتلك تسلسلاً مستقلاً للطابور. استخدم رمز BBL الفريد للبحث لأن رقم Q قد يتكرر بين الجهات. هذه نسخة تجريبية: لا يوجد اتصال بسجل رسمي أو خادم أو مزامنة بين الأجهزة، وبيانات دخول الأدمن تجريبية وغير آمنة للاستخدام الحقيقي.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
